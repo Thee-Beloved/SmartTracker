@@ -1,5 +1,9 @@
 #include "tracker.h"
 
+#ifdef _WIN32
+#  include <windows.h>
+#endif
+
 #include <algorithm>
 #include <fstream>
 #include <iomanip>
@@ -78,9 +82,42 @@ std::string Expense::formattedDate() const {
     return nowAsIso8601(when);
 }
 
+namespace {
+
+void enableAnsiColors() {
+#ifdef _WIN32
+    // Enable ANSI escape sequences on Windows console
+    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    if (hOut == INVALID_HANDLE_VALUE) return;
+
+    DWORD dwMode = 0;
+    if (!GetConsoleMode(hOut, &dwMode)) return;
+
+    dwMode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;
+    SetConsoleMode(hOut, dwMode);
+#endif
+}
+
+void clearScreen() {
+    // ANSI clear screen and move cursor to home
+    std::cout << "\x1B[2J\x1B[H";
+}
+
+std::string bold(const std::string& s) {
+    return "\x1B[1m" + s + "\x1B[0m";
+}
+
+std::string green(const std::string& s) {
+    return "\x1B[32m" + s + "\x1B[0m";
+}
+
+} // namespace
+
 Tracker::Tracker(const std::filesystem::path& dataRoot)
     : dataRoot_(dataRoot),
       storeFile_(dataRoot_ / "expenses.csv") {
+    enableAnsiColors();
+
     if (!std::filesystem::exists(dataRoot_)) {
         std::filesystem::create_directories(dataRoot_);
     }
@@ -152,12 +189,17 @@ void Tracker::save() {
 }
 
 void Tracker::showMenu() {
-    std::cout << "\n=== SmartTracker ===\n";
-    std::cout << "1) Add expense\n";
-    std::cout << "2) List expenses\n";
-    std::cout << "3) Show summary\n";
-    std::cout << "4) Delete expense\n";
-    std::cout << "5) Exit\n";
+    clearScreen();
+    const std::string title = bold(" SmartTracker ");
+    std::cout << "+-------------------------------------+\n";
+    std::cout << "|" << std::setw(37) << std::right << title << "|\n";
+    std::cout << "+-------------------------------------+\n";
+    std::cout << "| " << green("1") << ") Add expense" << std::setw(22) << "" << "|\n";
+    std::cout << "| " << green("2") << ") List expenses" << std::setw(21) << "" << "|\n";
+    std::cout << "| " << green("3") << ") Show summary" << std::setw(21) << "" << "|\n";
+    std::cout << "| " << green("4") << ") Delete expense" << std::setw(19) << "" << "|\n";
+    std::cout << "| " << green("5") << ") Exit" << std::setw(29) << "" << "|\n";
+    std::cout << "+-------------------------------------+\n";
     std::cout << "> ";
 }
 
