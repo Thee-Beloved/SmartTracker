@@ -1,46 +1,99 @@
 #include <iostream>
+#include <string>
 using namespace std;
 
+// ================== ROLE CLASS =====================
+class Role {
+public:
+    int role_id;
+    string role_title;
+    string role_description;
+
+    void addRole() {
+        cout << "Role added: " << role_title << endl;
+    }
+};
+
+// ================== USER CLASS =====================
+class User {
+public:
+    int user_id;
+    int user_role_id;
+    string user_name;
+    string user_email;
+    string user_dob;
+
+    void addUser() {
+        cout << "User added: " << user_name << endl;
+    }
+};
+
+// ================== TRAFFIC CLASS =====================
+class Traffic {
+public:
+    int traffic_id;
+    string traffic_name;
+    string traffic_type;
+    string traffic_description;
+
+    void addTraffic() {
+        cout << "Traffic record added: " << traffic_name << endl;
+    }
+};
+
+// ================== ROUTES CLASS =====================
+class Routes {
+public:
+    int route_id;
+    int route_length;
+    string route_name;
+    string route_type;
+    string route_description;
+
+    void addRoutes() {
+        cout << "Route added: " << route_name << endl;
+    }
+};
+
+//  MAIN PROGRAM 
 int main() {
-    int marks[5];
-    int total = 0;
-    float average;
-    char grade;
+    Role r;
+    cout << "Enter Role ID: ";
+    cin >> r.role_id;
+    cout << "Enter Role Title: ";
+    cin >> r.role_title;
+    
 
-    // Input marks for 5 subjects
-    cout << "Enter marks for 5 subjects (0–100):" << endl;
-    for (int i = 0; i < 5; i++) {
-        cout << "Subject " << i + 1 << ": ";
-        cin >> marks[i];
+    cout << endl;
 
-        // Optional: validate input
-        if (marks[i] < 0 || marks[i] > 100) {
-            cout << "Invalid input. Please enter marks between 0 and 100." << endl;
-            return 1;
-        }
+    User u;
+    cout << "Enter User ID: ";
+    cin >> u.user_id;
+    cout << "Enter User Name: ";
+    cin >> u.user_name;
+   
 
-        total += marks[i];
-    }
+    cout << endl;
 
-    // Calculate average
-    average = total / 5.0;
+    Traffic t;
+    cout << "Enter Traffic ID: ";
+    cin >> t.traffic_id;
+    cout << "Enter Traffic Name: ";
+    cin >> t.traffic_name;
+    
 
-    // Use switch-case to assign grade
-    switch (static_cast<int>(average) / 10) {
-        case 10:
-        case 9: grade = 'A'; break;
-        case 8: grade = 'B'; break;
-        case 7:
-        case 6: grade = 'C'; break;
-        case 5:
-        case 4: grade = 'D'; break;
-        default: grade = 'E'; break;
-    }
+    cout << endl;
 
-    // Output results
-    cout << "\nTotal Marks: " << total << endl;
-    cout << "Average Marks: " << average << endl;
-    cout << "Grade: " << grade << endl;
+    Routes route;
+    cout << "Enter Route ID: ";
+    cin >> route.route_id;
+    cout << "Enter Route Name: ";
+    cin >> route.route_name;
+    cout << endl;
+
+    
 
     return 0;
 }
+
+

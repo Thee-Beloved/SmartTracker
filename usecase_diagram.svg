@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <style>
+    .actor { fill:#e8f4ff; stroke:#2b74c4; stroke-width:2; }
+    .actor-text { font: 16px 'Segoe UI', Arial, sans-serif; fill:#053b6b; }
+    .usecase { fill:#fff7e6; stroke:#c57c00; stroke-width:2; }
+    .usecase-text { font: 14px 'Segoe UI', Arial, sans-serif; fill:#4a2c00; }
+    .line { stroke:#666; stroke-width:2; }
+  </style>
+
+  <!-- Actors (left) -->
+  <rect x="40" y="60" rx="8" ry="8" width="160" height="60" class="actor" />
+  <text x="120" y="95" text-anchor="middle" class="actor-text">Admin</text>
+
+  <rect x="40" y="180" rx="8" ry="8" width="160" height="60" class="actor" />
+  <text x="120" y="215" text-anchor="middle" class="actor-text">TrafficOfficer</text>
+
+  <rect x="40" y="300" rx="8" ry="8" width="160" height="60" class="actor" />
+  <text x="120" y="335" text-anchor="middle" class="actor-text">SystemUser</text>
+
+  <!-- Use cases (right) -->
+  <!-- Row 1 -->
+  <ellipse cx="540" cy="70" rx="140" ry="30" class="usecase" />
+  <text x="540" y="75" text-anchor="middle" class="usecase-text">Manage Roles\n(Add/Edit/Search)</text>
+
+  <ellipse cx="820" cy="70" rx="140" ry="30" class="usecase" />
+  <text x="820" y="75" text-anchor="middle" class="usecase-text">Manage Permissions\n(Add/Edit/Search)</text>
+
+  <!-- Row 2 -->
+  <ellipse cx="540" cy="170" rx="140" ry="30" class="usecase" />
+  <text x="540" y="175" text-anchor="middle" class="usecase-text">Manage Users\n(Add/Edit/Delete)</text>
+
+  <ellipse cx="820" cy="170" rx="140" ry="30" class="usecase" />
+  <text x="820" y="175" text-anchor="middle" class="usecase-text">Manage TrafficPolice\n(Add/Edit/Delete/Search)</text>
+
+  <!-- Row 3 -->
+  <ellipse cx="540" cy="270" rx="140" ry="30" class="usecase" />
+  <text x="540" y="275" text-anchor="middle" class="usecase-text">Manage Traffic Records\n(Add/Edit/Delete/Search)</text>
+
+  <ellipse cx="820" cy="270" rx="140" ry="30" class="usecase" />
+  <text x="820" y="275" text-anchor="middle" class="usecase-text">Manage Routes\n(Add/Edit/Delete)</text>
+
+  <!-- Row 4 -->
+  <ellipse cx="540" cy="370" rx="140" ry="30" class="usecase" />
+  <text x="540" y="375" text-anchor="middle" class="usecase-text">Manage Diversions\n(Add/Edit/Search)</text>
+
+  <ellipse cx="820" cy="370" rx="140" ry="30" class="usecase" />
+  <text x="820" y="375" text-anchor="middle" class="usecase-text">Manage Lengths\n(Add/Edit/Search)</text>
+
+  <!-- Connections from Admin -->
+  <line x1="200" y1="90" x2="400" y2="75" class="line" />
+  <line x1="200" y1="90" x2="700" y2="75" class="line" />
+  <line x1="200" y1="90" x2="400" y2="175" class="line" />
+  <line x1="200" y1="90" x2="700" y2="175" class="line" />
+  <line x1="200" y1="90" x2="400" y2="275" class="line" />
+  <line x1="200" y1="90" x2="700" y2="275" class="line" />
+  <line x1="200" y1="90" x2="400" y2="375" class="line" />
+  <line x1="200" y1="90" x2="700" y2="375" class="line" />
+
+  <!-- Connections from TrafficOfficer -->
+  <line x1="200" y1="210" x2="400" y2="275" class="line" />
+  <line x1="200" y1="210" x2="700" y2="275" class="line" />
+  <line x1="200" y1="210" x2="400" y2="375" class="line" />
+  <line x1="200" y1="210" x2="700" y2="175" class="line" />
+
+  <!-- Connections from SystemUser -->
+  <line x1="200" y1="330" x2="400" y2="175" class="line" />
+  <line x1="200" y1="330" x2="400" y2="75" class="line" />
+  <line x1="200" y1="330" x2="700" y2="75" class="line" />
+
+  <!-- Legend / notes -->
+  <text x="40" y="620" font-family="Segoe UI, Arial" font-size="12" fill="#333">Generated from provided C++ classes: Role, Permission, User, TrafficPolice, Traffic, Routes, Diversion, Length</text>
+</svg>
