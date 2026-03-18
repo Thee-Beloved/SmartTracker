@@ -25,6 +25,11 @@ SmartTracker.exe
 
 Data is stored in `smarttracker_data\expenses.csv` by default.
 
+### Controls
+- Use **Up/Down arrows** to move
+- Press **Enter** to select
+- Press **Q** to quit
+
 ## 🌟 Features
 
 - Add new expenses (category, note, amount)

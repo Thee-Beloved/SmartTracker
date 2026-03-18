@@ -33,7 +33,7 @@ private:
     void load();
     void save();
 
-    void showMenu();
+    void showMenu(int selected);
     void addExpense();
     void listExpenses() const;
     void showSummary() const;

@@ -2,6 +2,7 @@
 
 #ifdef _WIN32
 #  include <windows.h>
+#  include <conio.h>
 #endif
 
 #include <algorithm>
@@ -111,6 +112,38 @@ std::string green(const std::string& s) {
     return "\x1B[32m" + s + "\x1B[0m";
 }
 
+std::string invert(const std::string& s) {
+    return "\x1B[7m" + s + "\x1B[0m";
+}
+
+int getMenuSelection(int count) {
+#ifdef _WIN32
+    int selected = 0;
+    while (true) {
+        int ch = _getch();
+        if (ch == 0 || ch == 0xE0) {
+            int arrow = _getch();
+            if (arrow == 72) { // up
+                selected = (selected + count - 1) % count;
+                return selected;
+            }
+            if (arrow == 80) { // down
+                selected = (selected + 1) % count;
+                return selected;
+            }
+        } else if (ch == 13) { // Enter
+            return selected;
+        } else if (ch == 'q' || ch == 'Q') {
+            return count - 1; // treat q as "Exit"
+        }
+    }
+#else
+    int option{};
+    std::cin >> option;
+    return std::max(0, std::min(count - 1, option - 1));
+#endif
+}
+
 } // namespace
 
 Tracker::Tracker(const std::filesystem::path& dataRoot)
@@ -125,11 +158,12 @@ Tracker::Tracker(const std::filesystem::path& dataRoot)
 }
 
 void Tracker::run() {
+    int selection = 0;
+
     while (true) {
-        showMenu();
-        int option{};
-        std::cin >> option;
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        showMenu(selection);
+        selection = getMenuSelection(5);
+        int option = selection + 1;
 
         switch (option) {
             case 1:
@@ -188,19 +222,28 @@ void Tracker::save() {
     }
 }
 
-void Tracker::showMenu() {
+void Tracker::showMenu(int selected) {
     clearScreen();
     const std::string title = bold(" SmartTracker ");
     std::cout << "+-------------------------------------+\n";
     std::cout << "|" << std::setw(37) << std::right << title << "|\n";
     std::cout << "+-------------------------------------+\n";
-    std::cout << "| " << green("1") << ") Add expense" << std::setw(22) << "" << "|\n";
-    std::cout << "| " << green("2") << ") List expenses" << std::setw(21) << "" << "|\n";
-    std::cout << "| " << green("3") << ") Show summary" << std::setw(21) << "" << "|\n";
-    std::cout << "| " << green("4") << ") Delete expense" << std::setw(19) << "" << "|\n";
-    std::cout << "| " << green("5") << ") Exit" << std::setw(29) << "" << "|\n";
+
+    auto row = [&](int idx, const std::string& label) {
+        const std::string prefix = (selected == idx) ? invert(" ") : " ";
+        const std::string suffix = (selected == idx) ? invert(" ") : " ";
+        std::cout << "| " << prefix << green(std::to_string(idx + 1)) << ") " << label
+                  << suffix << std::setw(21 - static_cast<int>(label.size())) << "" << "|\n";
+    };
+
+    row(0, "Add expense");
+    row(1, "List expenses");
+    row(2, "Show summary");
+    row(3, "Delete expense");
+    row(4, "Exit");
+
     std::cout << "+-------------------------------------+\n";
-    std::cout << "> ";
+    std::cout << "(Use ↑/↓ and Enter; press Q to quit)\n";
 }
 
 void Tracker::addExpense() {
